@@ -8,8 +8,8 @@
 |---|---|---|
 | N5 | 🟡 In progress | 2027 |
 | N4 | ⚪ Pending | July 2027 |
-| N3 | ⚪ Pending | TBD |
-| N2 | ⚪ Pending | December 2028 |
+| N3 | ⚪ Pending | December 2027 |
+| N2 | ⚪ Pending | July 2028 |
 
 ## 📚 Minna no Nihongo — N5
 
