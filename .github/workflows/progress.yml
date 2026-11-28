@@ -4,7 +4,7 @@ on:
   push:
     branches: [main]
     paths:
-      - 'README.md'
+      - 'japanese-roadmap.md'
       - '.github/workflows/progress.yml'
   workflow_dispatch:
 
@@ -24,7 +24,7 @@ jobs:
           import re
           from pathlib import Path
 
-          path = Path("README.md")
+          path = Path("japanese-roadmap.md")
           content = path.read_text(encoding="utf-8")
 
           total = 25
