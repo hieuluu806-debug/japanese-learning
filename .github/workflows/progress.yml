@@ -28,35 +28,64 @@ jobs:
           content = path.read_text(encoding="utf-8")
 
           total = 25
-          done = len(set(re.findall(
+          done = len(set(map(int, re.findall(
               r"(?im)^\s*-\s*\[x\]\s*Lesson\s+(0?[1-9]|1[0-9]|2[0-5])\b",
               content
-          )))
+          ))))
 
           percent = round(done / total * 100)
-          filled = round(percent / 5)
-          bar = "█" * filled + "░" * (20 - filled)
+
+          svg = f'''<svg xmlns="http://www.w3.org/2000/svg"
+            width="500" height="100" viewBox="0 0 500 100">
+
+            <text x="0" y="22" fill="#8b949e"
+              font-size="16" font-family="Arial"
+              font-weight="bold">JLPT N5 Progress</text>
+
+            <text x="500" y="22" fill="#3fb950"
+              font-size="22" font-family="Arial"
+              font-weight="bold"
+              text-anchor="end">{percent}%</text>
+
+            <rect x="0" y="38" width="500"
+              height="14" rx="7" fill="#30363d"/>
+
+            <rect x="0" y="38" width="{percent * 5}"
+              height="14" rx="7" fill="#3fb950"/>
+
+            <text x="0" y="78" fill="#8b949e"
+              font-size="14" font-family="Arial">
+              {done} of {total} lessons completed
+            </text>
+
+          </svg>'''
 
           progress = (
               "<!-- PROGRESS_START -->\n"
-              f"`{bar}` {percent}% ({done}/{total} lessons)\n"
+              "![N5 Progress](./progress.svg)\n"
               "<!-- PROGRESS_END -->"
           )
 
-          content = re.sub(
+          content, updated = re.subn(
               r"<!-- PROGRESS_START -->.*?<!-- PROGRESS_END -->",
               lambda _: progress,
               content,
               flags=re.S
           )
 
+          if updated != 1:
+              raise RuntimeError("Progress markers missing or duplicated")
+
+          Path("progress.svg").write_text(svg, encoding="utf-8")
           path.write_text(content, encoding="utf-8")
+
+          print(f"Progress: {percent}% ({done}/{total})")
           PY
 
       - name: Commit progress
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add japanese-roadmap.md
+          git add japanese-roadmap.md progress.svg
           git diff --cached --quiet || git commit -m "Update learning progress"
           git push
