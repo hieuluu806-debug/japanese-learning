@@ -24,8 +24,11 @@
 
 ## 📊 Progress
 
-![Progress](https://progress-bar.xyz/12/)
+## 📊 N5 Progress
 
+<!-- PROGRESS_START -->
+`██░░░░░░░░░░░░░░░░░░` 12% (3/25 lessons)
+<!-- PROGRESS_END -->
 ## 🚀 Ultimate Goal
 
 Work as a software engineer in Japan.
