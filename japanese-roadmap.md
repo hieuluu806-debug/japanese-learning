@@ -18,7 +18,7 @@
 - [x] Lesson 1
 - [x] Lesson 2
 - [x] Lesson 3
-- [ ] Lesson 4 — In progress
+- [x] Lesson 4 — In progress
 - [ ] Lesson 5
 - [ ] Lesson 6
 
