@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+  width="500" height="100" viewBox="0 0 500 100">
+
+  <text x="0" y="22" fill="#8b949e"
+    font-size="16" font-family="Arial"
+    font-weight="bold">JLPT N5 Progress</text>
+
+  <text x="500" y="22" fill="#3fb950"
+    font-size="22" font-family="Arial"
+    font-weight="bold"
+    text-anchor="end">16%</text>
+
+  <rect x="0" y="38" width="500"
+    height="14" rx="7" fill="#30363d"/>
+
+  <rect x="0" y="38" width="80"
+    height="14" rx="7" fill="#3fb950"/>
+
+  <text x="0" y="78" fill="#8b949e"
+    font-size="14" font-family="Arial">
+    4 of 25 lessons completed
+  </text>
+
+</svg>

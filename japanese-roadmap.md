@@ -27,7 +27,7 @@
 ## 📊 N5 Progress
 
 <!-- PROGRESS_START -->
-`███░░░░░░░░░░░░░░░░░` 16% (4/25 lessons)
+![N5 Progress](./progress.svg)
 <!-- PROGRESS_END -->
 ## 🚀 Ultimate Goal
 
